@@ -36,6 +36,7 @@ The data is Google's Quick, Draw! **simplified** drawings (one `.ndjson` file pe
 Then run:
 ```bash
 python src/prepare.py
+python src/render.py
 ```
 To train and test the models, run:
 ```bash
