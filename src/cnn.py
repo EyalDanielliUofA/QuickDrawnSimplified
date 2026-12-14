@@ -189,7 +189,7 @@ class CNNTrainer:
 
 if __name__ == "__main__":
     mode = "brightness"  # "regular" or "brightness"
-    epochs = 6
+    epochs = 15
     lr = 0.001
     batch_size = 128
     seed = 2026
