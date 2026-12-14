@@ -19,15 +19,15 @@ class StrokeRNN(StandardRNN):
 
 class StrokeLossRNN(RNN):
     def training_loss(self, model, curr_x, lengths, curr_y, criteria):
-        scores = model.forward_every_step(curr_x, lengths)          # (B, T, classes)
+        scores = model.forward_every_step(curr_x, lengths)
 
         # The 3rd input number is 1 on the last point of each stroke (0 everywhere else, padding too).
-        stroke_end = curr_x[:, :, 2]                                 # (B, T)
-        stroke_number = torch.cumsum(stroke_end, dim = 1) * stroke_end   # 1, 2, ..., K at stroke ends
-        total = stroke_end.sum(dim = 1, keepdim = True)              # K strokes per drawing
-        weights = stroke_number / (total * (total + 1) / 2)          # k / (1 + ... + K)
+        stroke_end = curr_x[:, :, 2]
+        stroke_number = torch.cumsum(stroke_end, dim = 1) * stroke_end
+        total = stroke_end.sum(dim = 1, keepdim = True)
+        weights = stroke_number / (total * (total + 1) / 2) # k / (1 + ... + K)
 
         # Loss of every guess, against the drawing's true class.
-        labels = curr_y.unsqueeze(1).expand(-1, scores.size(1))      # (B, T)
+        labels = curr_y.unsqueeze(1).expand(-1, scores.size(1))
         losses = F.cross_entropy(scores.transpose(1, 2), labels, reduction = "none")  # (B, T)
         return (weights * losses).sum(dim = 1).mean()
